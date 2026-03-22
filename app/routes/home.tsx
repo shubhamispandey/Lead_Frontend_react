@@ -1,13 +1,23 @@
+import { useEffect } from "react";
+import { useNavigate } from "react-router";
+import { Spinner } from "~/components/Spinner";
+import { isAuthenticated } from "~/utils/authStorage";
 import type { Route } from "./+types/home";
-import { Welcome } from "../welcome/welcome";
 
 export function meta({}: Route.MetaArgs) {
-  return [
-    { title: "New React Router App" },
-    { name: "description", content: "Welcome to React Router!" },
-  ];
+  return [{ title: "LeadManager" }];
 }
 
 export default function Home() {
-  return <Welcome />;
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    navigate(isAuthenticated() ? "/leads" : "/login", { replace: true });
+  }, [navigate]);
+
+  return (
+    <div className="flex min-h-dvh items-center justify-center">
+      <Spinner label="Redirecting" />
+    </div>
+  );
 }

@@ -62,14 +62,20 @@ export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
   }
 
   return (
-    <main className="pt-16 p-4 container mx-auto">
-      <h1>{message}</h1>
-      <p>{details}</p>
-      {stack && (
-        <pre className="w-full p-4 overflow-x-auto">
-          <code>{stack}</code>
-        </pre>
-      )}
+    <main className="mx-auto flex min-h-dvh max-w-2xl flex-col justify-center px-4 py-16">
+      <div className="rounded-2xl border border-surface-200 bg-white/90 p-8 shadow-(--shadow-card) dark:border-surface-800 dark:bg-surface-900/80 dark:shadow-(--shadow-card-dark)">
+        <h1 className="text-xl font-semibold text-surface-900 dark:text-white">
+          {message}
+        </h1>
+        <p className="mt-2 text-sm text-surface-600 dark:text-surface-400">
+          {details}
+        </p>
+        {stack ? (
+          <pre className="mt-4 max-h-64 overflow-x-auto rounded-lg bg-surface-100 p-4 text-xs dark:bg-surface-950">
+            <code>{stack}</code>
+          </pre>
+        ) : null}
+      </div>
     </main>
   );
 }
